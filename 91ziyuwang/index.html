@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>91子域网_子域名管理与批量解析_企业站群DNS解析服务</title>
+<meta name="description" content="91子域网提供子域名批量管理、智能DNS解析与站群监控服务，助力企业高效组织多站点网络资产，稳定、安全、可视。">
+<meta name="keywords" content="91子域网,子域名管理,批量解析,站群DNS,子域名监控">
+<meta name="theme-color" content="#0E5A6B">
+<link rel="canonical" href="https://www.91ziyu.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "91子域网",
+      "url": "https://www.91ziyu.com/",
+      "logo": "https://www.91ziyu.com/logo.png",
+      "description": "91子域网是面向企业的子域名资产管理平台，提供批量解析、智能DNS调度与站群监控告警服务。",
+      "foundingDate": "2018-06-01",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "商务咨询",
+        "email": "hello@91ziyu.com",
+        "areaServed": "CN",
+        "availableLanguage": ["zh-CN"]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "name": "91子域网",
+      "url": "https://www.91ziyu.com/",
+      "inLanguage": "zh-CN",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.91ziyu.com/?s={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --brand:#0E5A6B;
+    --brand-deep:#062A33;
+    --brand-mid:#14708A;
+    --accent:#F0A93B;
+    --accent-soft:#FDF1DC;
+    --bg:#F3F7F8;
+    --surface:#FFFFFF;
+    --ink:#10222A;
+    --muted:#54686F;
+    --line:#DCE7EA;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(6,42,51,.08);
+    --shadow-hover:0 16px 40px rgba(6,42,51,.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand);text-decoration:none;}
+  a:hover{color:var(--brand-mid);}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px;}
+  ul{margin:0;padding:0;list-style:none;}
+  h1,h2,h3{margin:0 0 .6em;line-height:1.35;}
+  .container{width:min(1180px,92vw);margin:0 auto;}
+
+  /* ---------- 顶部导航 ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{position:relative;display:flex;align-items:center;justify-content:space-between;padding:.85rem 0;gap:1rem;}
+  .logo{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-size:1.28rem;font-weight:800;letter-spacing:.02em;color:var(--brand-deep);
+  }
+  .logo::before{
+    content:"";width:.72rem;height:.72rem;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,var(--accent),var(--brand-mid));
+    box-shadow:0 0 0 4px rgba(240,169,59,.18);
+  }
+  .main-nav{display:flex;align-items:center;gap:1.8rem;}
+  .main-nav ul{display:flex;align-items:center;gap:1.6rem;font-size:.95rem;}
+  .main-nav li a{color:var(--ink);font-weight:500;padding:.35rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;}
+  .main-nav li a:hover,.main-nav li a:focus-visible{color:var(--brand);border-color:var(--brand);}
+  .nav-cta{
+    display:inline-block;padding:.55rem 1.15rem;border-radius:999px;
+    background:var(--brand);color:#fff!important;font-size:.92rem;font-weight:600;
+    transition:background .2s,transform .2s;
+  }
+  .nav-cta:hover{background:var(--brand-deep);transform:translateY(-2px);}
+  .nav-toggle{
+    display:none;width:44px;height:38px;border:1px solid var(--line);border-radius:10px;
+    background:var(--surface);cursor:pointer;padding:0;align-items:center;justify-content:center;
+  }
+  .nav-toggle span{position:relative;display:block;width:20px;height:2px;background:var(--brand-deep);border-radius:2px;}
+  .nav-toggle span::before,.nav-toggle span::after{
+    content:"";position:absolute;left:0;width:20px;height:2px;background:var(--brand-deep);border-radius:2px;transition:transform .25s;
+  }
+  .nav-toggle span::before{top:-6px;}
+  .nav-toggle span::after{top:6px;}
+
+  /* ---------- 首屏 ---------- */
+  .hero{
+    color:#fff;
+    background:
+      radial-gradient(900px 420px at 82% 12%,rgba(240,169,59,.22),transparent 62%),
+      radial-gradient(700px 500px at 8% 90%,rgba(20,112,138,.55),transparent 65%),
+      linear-gradient(140deg,#062A33 0%,#0E5A6B 58%,#14708A 100%);
+    padding:clamp(3rem,7vw,5.6rem) 0;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.6rem,4vw,3.2rem);align-items:center;}
+  .eyebrow{
+    display:inline-block;margin:0 0 1rem;padding:.28rem .9rem;border-radius:999px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    font-size:.82rem;letter-spacing:.12em;color:#EAF6F8;
+  }
+  .hero h1{
+    font-size:clamp(1.75rem,3.4vw,2.62rem);font-weight:800;letter-spacing:.01em;
+    text-wrap:balance;
+  }
+  .hero .lead{
+    margin:0 0 1.7rem;font-size:clamp(1rem,1.25vw,1.08rem);
+    color:#D6E8ED;max-width:34em;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:2rem;}
+  .btn{
+    display:inline-block;padding:.78rem 1.6rem;border-radius:999px;font-weight:600;font-size:.96rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s,color .2s;
+    font-family:inherit;
+  }
+  .btn-primary{background:var(--accent);color:#3A2500;}
+  .btn-primary:hover{background:#FFBB52;transform:translateY(-2px);box-shadow:0 10px 22px rgba(240,169,59,.35);color:#3A2500;}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.4);}
+  .btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);color:#fff;}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:1.8rem;}
+  .hero-stats li{display:flex;flex-direction:column;}
+  .hero-stats strong{font-size:1.5rem;font-weight:800;color:#fff;letter-spacing:.01em;}
+  .hero-stats span{font-size:.85rem;color:#B7D4DB;}
+  .hero-figure{
+    border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 26px 60px rgba(0,0,0,.32);
+  }
+  .hero-figure img{width:100%;aspect-ratio:16/11;object-fit:cover;}
+
+  /* ---------- 通用区块 ---------- */
+  .section{padding:clamp(3rem,6vw,5rem) 0;}
+  .section-head{max-width:52rem;margin-bottom:2.2rem;}
+  .section-head h2{
+    font-size:clamp(1.45rem,2.4vw,2rem);font-weight:800;color:var(--brand-deep);
+  }
+  .section-head h2::before{
+    content:"";display:block;width:52px;height:4px;border-radius:4px;
+    background:linear-gradient(90deg,var(--accent),var(--brand-mid));margin-bottom:.85rem;
+  }
+  .section-head p{margin:0;color:var(--muted);font-size:1rem;}
+  .section-alt{background:linear-gradient(180deg,#EDF4F6 0%,var(--bg) 100%);}
+
+  /* ---------- 工具栏 ---------- */
+  .toolbar{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:1rem;margin-bottom:1.6rem;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:.55rem;}
+  .tag{
+    border:1px solid var(--line);background:var(--surface);color:var(--muted);
+    padding:.45rem 1.05rem;border-radius:999px;font-size:.9rem;cursor:pointer;
+    font-family:inherit;transition:all .2s;
+  }
+  .tag:hover{border-color:var(--brand-mid);color:var(--brand);}
+  .tag.is-active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+  .search{
+    display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:var(--surface);
+    border-radius:999px;padding:.4rem .95rem;min-width:min(300px,100%);
+  }
+  .search input{
+    border:0;outline:0;background:transparent;font-family:inherit;font-size:.92rem;
+    width:100%;color:var(--ink);padding:.15rem 0;
+  }
+  .search input::placeholder{color:#93A7AE;}
+  .search svg{flex:0 0 auto;color:var(--brand-mid);}
+  .empty{
+    text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);
+    border-radius:var(--radius);padding:1.6rem;margin-bottom:1.4rem;
+  }
+
+  /* ---------- 能力卡片 ---------- */
+  .cards{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:1.2rem;
+  }
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem 1.5rem 1.35rem;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:.7rem;
+    transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#BBD6DC;}
+  .card-icon{
+    width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:var(--accent-soft);color:#8A5A00;font-weight:800;font-size:1rem;
+  }
+  .card h3{font-size:1.1rem;font-weight:700;margin:0;color:var(--brand-deep);}
+  .card p{margin:0;color:var(--muted);font-size:.95rem;}
+  .card .chip{
+    align-self:flex-start;margin-top:auto;font-size:.78rem;letter-spacing:.08em;
+    color:var(--brand);background:#E7F2F4;border-radius:999px;padding:.2rem .75rem;
+  }
+
+  /* ---------- 平台架构 ---------- */
+  .arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;}
+  .arch-figure{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);}
+  .arch-figure img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+  .arch-list{display:grid;gap:1.1rem;}
+  .arch-item{
+    background:var(--surface);border-left:4px solid var(--brand-mid);border-radius:12px;
+    padding:1rem 1.2rem;box-shadow:var(--shadow);
+  }
+  .arch-item h3{font-size:1.02rem;margin:0 0 .3rem;color:var(--brand-deep);}
+  .arch-item p{margin:0;color:var(--muted);font-size:.94rem;}
+
+  /* ---------- 应用场景 ---------- */
+  .scene-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;}
+  .scene{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.75rem;
+    transition:transform .25s,box-shadow .25s;
+  }
+  .scene:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);}
+  .scene .scene-tag{
+    font-size:.78rem;font-weight:700;letter-spacing:.1em;color:#8A5A00;
+    background:var(--accent-soft);padding:.22rem .8rem;border-radius:999px;align-self:flex-start;
+  }
+  .scene h3{margin:0;font-size:1.08rem;color:var(--brand-deep);}
+  .scene p{margin:0;color:var(--muted);font-size:.95rem;}
+  .scene-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.9rem;border-top:1px dashed var(--line);}
+  .like-btn{
+    display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:#fff;
+    border-radius:999px;padding:.35rem .95rem;cursor:pointer;font-family:inherit;font-size:.9rem;
+    color:var(--muted);transition:all .2s;
+  }
+  .like-btn:hover{border-color:var(--brand-mid);color:var(--brand);}
+  .like-btn.liked{background:#FDECEC;border-color:#F3B4B4;color:#B4302C;font-weight:600;}
+  .like-btn .count{font-variant-numeric:tabular-nums;}
+  .scene-meta{font-size:.84rem;color:#8CA1A8;}
+
+  /* ---------- 数据条 ---------- */
+  .metrics{background:linear-gradient(135deg,#062A33,#0E5A6B);color:#fff;border-radius:22px;padding:clamp(1.8rem,4vw,2.8rem);}
+  .metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.6rem;text-align:center;}
+  .metrics-grid strong{display:block;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:var(--accent);}
+  .metrics-grid span{font-size:.92rem;color:#C5DFE5;}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{display:grid;gap:.9rem;max-width:56rem;}
+  .faq-item{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .faq-item summary{
+    list-style:none;cursor:pointer;padding:1.05rem 1.3rem;font-weight:600;color:var(--brand-deep);
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:1rem;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{
+    content:"+";flex:0 0 auto;width:26px;height:26px;line-height:24px;text-align:center;
+    border-radius:50%;border:1px solid var(--line);color:var(--brand);font-weight:700;transition:transform .25s,background .25s;
+  }
+  .faq-item[open] summary::after{content:"−";background:var(--brand);color:#fff;border-color:var(--brand);}
+  .faq-item .faq-body{padding:0 1.3rem 1.15rem;color:var(--muted);font-size:.95rem;}
+  .faq-item[open] summary{color:var(--brand);}
+
+  /* ---------- 联系表单 ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(1.5rem,4vw,3rem);align-items:start;}
+  .contact-info h3{color:var(--brand-deep);font-size:1.1rem;}
+  .contact-info p{color:var(--muted);font-size:.96rem;}
+  .contact-list{display:grid;gap:.7rem;margin:1.2rem 0 1.6rem;}
+  .contact-list li{
+    display:flex;gap:.7rem;font-size:.94rem;color:var(--ink);
+  }
+  .contact-list li b{color:var(--brand);font-weight:600;min-width:4.6em;}
+  .lead-form{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.6rem;box-shadow:var(--shadow);
+    display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.1rem;
+  }
+  .field{display:flex;flex-direction:column;gap:.35rem;}
+  .field-full{grid-column:1/-1;}
+  .field label{font-size:.86rem;font-weight:600;color:var(--brand-deep);}
+  .field input,.field select,.field textarea{
+    font-family:inherit;font-size:.94rem;color:var(--ink);
+    border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;background:#FAFDFD;
+    transition:border-color .2s,box-shadow .2s;width:100%;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:0;border-color:var(--brand-mid);box-shadow:0 0 0 3px rgba(20,112,138,.14);
+  }
+  .lead-form .btn{grid-column:1/-1;justify-self:start;}
+  .form-note{grid-column:1/-1;margin:0;font-size:.82rem;color:#8CA1A8;}
+
+  /* ---------- 页脚 ---------- */
+  .site-footer{background:#062A33;color:#C5DFE5;padding:3rem 0 1.6rem;margin-top:0;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+  .site-footer h3{color:#fff;font-size:.95rem;letter-spacing:.08em;margin-bottom:.9rem;}
+  .site-footer p{font-size:.9rem;margin:0 0 .8rem;line-height:1.8;}
+  .site-footer a{color:#C5DFE5;font-size:.9rem;}
+  .site-footer a:hover{color:var(--accent);}
+  .footer-links{display:grid;gap:.55rem;}
+  .footer-bottom{
+    margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.14);
+    display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+    font-size:.84rem;color:#8FB2BB;
+  }
+  .copy-btn{
+    border:1px solid rgba(255,255,255,.3);background:transparent;color:#C5DFE5;
+    padding:.42rem 1rem;border-radius:999px;font-size:.84rem;cursor:pointer;font-family:inherit;
+    transition:background .2s,color .2s;
+  }
+  .copy-btn:hover{background:rgba(255,255,255,.14);color:#fff;}
+
+  /* ---------- 回到顶部 + Toast ---------- */
+  .to-top{
+    position:fixed;right:clamp(1rem,3vw,2rem);bottom:clamp(1rem,3vw,2rem);
+    width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface);color:var(--brand);font-size:1.1rem;font-weight:700;
+    cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;z-index:70;font-family:inherit;
+  }
+  .to-top.show{opacity:1;pointer-events:auto;}
+  .to-top:hover{transform:translateY(-4px);background:var(--brand);color:#fff;}
+  .toast-box{
+    position:fixed;left:50%;bottom:calc(clamp(1rem,3vw,2rem) + 64px);transform:translate(-50%,12px);
+    background:#0A3B47;color:#fff;padding:.75rem 1.35rem;border-radius:999px;font-size:.92rem;
+    box-shadow:0 14px 34px rgba(6,42,51,.35);opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;z-index:80;max-width:88vw;text-align:center;
+  }
+  .toast-box.show{opacity:1;transform:translate(-50%,0);}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:1024px){
+    .hero-grid,.arch-grid,.contact-grid{grid-template-columns:1fr;}
+    .hero-figure{order:-1;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .arch-figure img{aspect-ratio:16/9;}
+  }
+  @media (max-width:860px){
+    .nav-toggle{display:inline-flex;}
+    .main-nav{
+      position:absolute;left:0;right:0;top:100%;background:#fff;
+      flex-direction:column;align-items:stretch;gap:0;
+      max-height:0;overflow:hidden;padding:0 1.1rem;
+      box-shadow:var(--shadow);border-bottom:1px solid var(--line);
+      transition:max-height .3s ease,padding .3s ease;
+    }
+    .main-nav.open{max-height:460px;padding:.6rem 1.1rem 1.2rem;}
+    .main-nav ul{flex-direction:column;align-items:stretch;gap:0;}
+    .main-nav li a{display:block;padding:.75rem 0;border-bottom:1px solid var(--line);}
+    .main-nav .nav-cta{margin-top:.9rem;text-align:center;}
+    .hero{padding-top:2.4rem;}
+    .hero-stats{gap:1.2rem 1.6rem;}
+  }
+  @media (max-width:600px){
+    body{font-size:15.5px;}
+    .lead-form{grid-template-columns:1fr;padding:1.25rem;}
+    .footer-grid{grid-template-columns:1fr;}
+    .toolbar{align-items:stretch;}
+    .search{min-width:0;width:100%;}
+    .hero-stats strong{font-size:1.3rem;}
+    .card,.scene{padding:1.25rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="91子域网 首页">91子域网</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainnav" aria-label="展开或收起导航菜单">
+      <span></span>
+    </button>
+    <nav class="main-nav" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#capabilities">核心能力</a></li>
+        <li><a href="#architecture">平台架构</a></li>
+        <li><a href="#scenes">应用场景</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+      <a class="nav-cta" href="#contact">预约接入</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">子域名资产运营平台</p>
+        <h1 id="hero-title">91子域网：让每一个子域名有序运行</h1>
+        <p class="lead">从批量解析到异常告警，91子域网把散落在各处的子域名收进一张清晰可控的台账，帮助多站点团队以更低成本完成日常运维、变更与审计。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#capabilities">查看核心能力</a>
+          <a class="btn btn-ghost" href="#contact">预约接入方案</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>186万+</strong><span>在管子域名</span></li>
+          <li><strong>99.99%</strong><span>解析可用性</span></li>
+          <li><strong>60秒</strong><span>探测周期</span></li>
+        </ul>
+      </div>
+      <div class="hero-figure">
+        <img src="https://picsum.photos/seed/ziyu91hero/960/660" alt="91子域网控制台展示子域名解析拓扑与实时监控数据" loading="eager" width="960" height="660">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="capabilities" aria-labelledby="cap-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="cap-title">核心能力：覆盖子域名的全生命周期</h2>
+        <p>91子域网围绕解析、管理、监控、安全与自动化五条主线构建能力，既可以整体启用，也可以按需组合，接入过程不影响现有业务连续性。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="tags" role="group" aria-label="能力分类筛选">
+          <button class="tag is-active" data-filter="all" type="button">全部</button>
+          <button class="tag" data-filter="dns" type="button">解析</button>
+          <button class="tag" data-filter="manage" type="button">管理</button>
+          <button class="tag" data-filter="monitor" type="button">监控</button>
+          <button class="tag" data-filter="security" type="button">安全</button>
+          <button class="tag" data-filter="auto" type="button">自动化</button>
+        </div>
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="searchInput" type="search" placeholder="搜索能力名称或关键词" aria-label="搜索核心能力">
+        </label>
+      </div>
+
+      <p class="empty" id="emptyHint" hidden>没有找到匹配的内容，试试搜索“解析”“监控”或“安全”。</p>
+
+      <div class="cards" id="capGrid">
+        <article class="card" data-tags="dns auto">
+          <div class="card-icon" aria-hidden="true">解析</div>
+          <h3>批量子域名解析</h3>
+          <p>通过表格导入或接口提交，一次完成数百条 A、CNAME、TXT、MX 记录的创建与修改，支持灰度发布与一键回滚，误操作可实时撤销。</p>
+          <span class="chip">DNS</span>
+        </article>
+
+        <article class="card" data-tags="dns monitor">
+          <div class="card-icon" aria-hidden="true">调度</div>
+          <h3>智能解析调度</h3>
+          <p>依据访问地域、线路与运营商自动分流，结合节点健康检查摘除异常地址，让用户就近落地，减少解析等待与访问失败的情况。</p>
+          <span class="chip">智能解析</span>
+        </article>
+
+        <article class="card" data-tags="manage">
+          <div class="card-icon" aria-hidden="true">台账</div>
+          <h3>子域名资产台账</h3>
+          <p>自动发现并归档名下子域名，记录所属项目、责任人与到期时间，闲置或长期无流量的域名会被标注提示，方便及时清理回收。</p>
+          <span class="chip">资产管理</span>
+        </article>
+
+        <article class="card" data-tags="monitor">
+          <div class="card-icon" aria-hidden="true">监控</div>
+          <h3>站群监控与告警</h3>
+          <p>以 60 秒为周期探测解析结果、证书有效期与页面响应时间，出现解析漂移或证书临期时，第一时间推送至钉钉、企业微信与短信。</p>
+          <span class="chip">可观测</span>
+        </article>
+
+        <article class="card" data-tags="security manage">
+          <div class="card-icon" aria-hidden="true">安全</div>
+          <h3>解析安全防护</h3>
+          <p>提供解析锁定、变更审核与全量操作审计，敏感记录需二次确认，有效抵御未授权篡改与域名劫持风险，责任可追溯到具体账号。</p>
+          <span class="chip">安全合规</span>
+        </article>
+
+        <article class="card" data-tags="auto dns">
+          <div class="card-icon" aria-hidden="true">接口</div>
+          <h3>自动化流程接入</h3>
+          <p>开放 RESTful API 与 Webhook，与 CI/CD 流水线打通，测试环境子域名随部署自动生成，服务下线后自动回收，告别手工登记。</p>
+          <span class="chip">API</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="architecture" aria-labelledby="arch-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="arch-title">平台架构：三层协作，稳定可扩展</h2>
+        <p>91子域网采用解析层、管理层与观测层分离的设计，各层独立扩容，任何单点异常都不会放大为整体故障。</p>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-figure">
+          <img src="https://picsum.photos/seed/ziyuarch/840/630" alt="91子域网三层架构示意图：解析层、管理层与观测层协同工作" loading="lazy" width="840" height="630">
+        </div>
+        <div class="arch-list">
+          <div class="arch-item">
+            <h3>解析层｜多节点就近响应</h3>
+            <p>在全国多地部署解析节点，配合健康探测与故障转移策略，单节点不可用时自动接管，查询响应保持在毫秒级别。</p>
+          </div>
+          <div class="arch-item">
+            <h3>管理层｜资产与权限统一</h3>
+            <p>把子域名、记录、项目与责任人放进同一模型，支持多团队分权管理，变更走审批链路，历史版本随时可比对还原。</p>
+          </div>
+          <div class="arch-item">
+            <h3>观测层｜从被动响应到主动预警</h3>
+            <p>持续采集解析状态、访问质量与证书信息，形成可回溯的趋势曲线，让问题在用户投诉之前被团队发现并处理。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scenes" aria-labelledby="scene-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="scene-title">应用场景：不同团队的子域名实践</h2>
+        <p>无论是多品牌站群、SaaS 多租户还是高频营销投放，91子域网都能提供匹配的管理颗粒度。</p>
+      </div>
+
+      <div class="scene-grid">
+        <article class="scene">
+          <span class="scene-tag">多品牌运营</span>
+          <h3>集团站群统一纳管</h3>
+          <p>旗下十余个品牌、上百个区域子站点集中管理，市场团队提交需求后由平台自动完成解析配置，IT 只需审核关键变更。</p>
+          <div class="scene-foot">
+            <button class="like-btn" type="button" aria-label="为这个场景点赞" data-liked="false">
+              <span aria-hidden="true">♥</span> 有用 <span class="count">128</span>
+            </button>
+            <span class="scene-meta">区域站群</span>
+          </div>
+        </article>
+
+        <article class="scene">
+          <span class="scene-tag">SaaS 多租户</span>
+          <h3>租户独立域名的自动开通</h3>
+          <p>新租户注册成功后，系统调用接口即时生成专属子域名并签发证书；租户注销时域名同步回收，全程无需人工介入。</p>
+          <div class="scene-foot">
+            <button class="like-btn" type="button" aria-label="为这个场景点赞" data-liked="false">
+              <span aria-hidden="true">♥</span> 有用 <span class="count">96</span>
+            </button>
+            <span class="scene-meta">自动开通</span>
+          </div>
+        </article>
+
+        <article class="scene">
+          <span class="scene-tag">营销投放</span>
+          <h3>活动子域名的高频短周期管理</h3>
+          <p>大促期间每天新增数十个活动子域名，平台按预设模板批量生成并绑定跳转规则，活动结束后到期自动下线，台账不留垃圾数据。</p>
+          <div class="scene-foot">
+            <button class="like-btn" type="button" aria-label="为这个场景点赞" data-liked="false">
+              <span aria-hidden="true">♥</span> 有用 <span class="count">214</span>
+            </button>
+            <span class="scene-meta">短周期活动</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="平台运行数据">
+    <div class="container">
+      <div class="metrics">
+        <div class="metrics-grid">
+          <div><strong>186万+</strong><span>累计在管子域名</span></div>
+          <div><strong>99.99%</strong><span>解析服务可用性</span></div>
+          <div><strong>60秒</strong><span>监控探测间隔</span></div>
+          <div><strong>4.9/5</strong><span>客户运维满意度</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="faq-title">常见问题</h2>
+        <p>关于接入方式、批量处理能力与数据安全的集中解答，点击问题即可展开查看。</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>接入 91子域网 需要迁移现有 DNS 吗？</summary>
+          <div class="faq-body">不需要整体迁移。可以在保持原有解析服务的同时，通过接口同步记录到平台做统一台账与监控；确认运行稳定后，再按域名逐个切换解析托管，切换过程支持灰度。</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>批量导入子域名有数量限制吗？</summary>
+          <div class="faq-body">单次表格导入支持 5000 条记录，超出后可通过接口分批提交。平台会对导入内容做格式校验与冲突检测，重复或格式异常的记录会先列出待确认清单，不会直接写入。</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>支持哪些解析记录类型？</summary>
+          <div class="faq-body">目前支持 A、AAAA、CNAME、TXT、MX、NS、SRV 与 CAA 等常用类型，覆盖站点发布、邮件验证、证书签发与内容校验等场景，后续类型可按需扩展。</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>子域名监控告警如何计费？</summary>
+          <div class="faq-body">监控按在管子域名的数量分档计费，告警通道（钉钉、企业微信、短信、邮件）均包含在套餐内，不额外收取推送费用。超出套餐容量后可随时调整档位。</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>数据安全与团队权限如何隔离？</summary>
+          <div class="faq-body">平台支持按项目划分空间，成员权限细化到查看、编辑、审批三个层级，所有变更操作留痕并可导出审计报告；关键记录默认开启锁定，解除锁定需双人确认。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2 id="contact-title" style="font-size:clamp(1.45rem,2.4vw,2rem);color:var(--brand-deep);font-weight:800;">预约接入方案</h2>
+          <p>留下您的子域名规模与使用场景，91子域网 的技术顾问会在一个工作日内给出接入建议与演示安排。</p>
+          <ul class="contact-list">
+            <li><b>商务邮箱</b><span>hello@91ziyu.com</span></li>
+            <li><b>服务热线</b><span>400-021-9100（工作日 9:00 – 18:00）</span></li>
+            <li><b>技术支持</b><span>7×24 小时工单响应，紧急故障 30 分钟内介入</span></li>
+            <li><b>办公地址</b><span>上海市浦东新区张江科学城科苑路 88 号 12 层</span></li>
+          </ul>
+          <p>提交需求即表示同意我们仅将信息用于本次业务沟通，不会对外提供。</p>
+        </div>
+
+        <form class="lead-form" id="leadForm" novalidate>
+          <div class="field">
+            <label for="f-name">您的称呼</label>
+            <input id="f-name" name="name" type="text" required placeholder="如：王先生 / 某某科技">
+          </div>
+          <div class="field">
+            <label for="f-email">联系邮箱</label>
+            <input id="f-email" name="email" type="email" required placeholder="name@company.com">
+          </div>
+          <div class="field">
+            <label for="f-scale">子域名规模</label>
+            <select id="f-scale" name="scale">
+              <option>50 个以内</option>
+              <option>50 – 500 个</option>
+              <option>500 – 5000 个</option>
+              <option>5000 个以上</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-scene">主要场景</label>
+            <select id="f-scene" name="scene">
+              <option>多品牌站群</option>
+              <option>SaaS 租户域名</option>
+              <option>营销活动投放</option>
+              <option>内部系统域名管理</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="f-msg">需求说明</label>
+            <textarea id="f-msg" name="msg" rows="4" placeholder="例如：希望把 300 个活动子域名统一纳管，并开启解析异常与证书到期告警"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">提交接入需求</button>
+          <p class="form-note">我们承诺不会将您的联系信息用于其他用途。</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>91子域网</h3>
+        <p>面向企业的子域名资产管理平台，提供批量解析、智能调度与站群监控告警能力，让多站点网络的每一次变更都可控、可查、可回溯。</p>
+        <p>自 2018 年起持续服务电商、SaaS、教育与本地生活等行业客户。</p>
+      </div>
+      <div>
+        <h3>平台能力</h3>
+        <ul class="footer-links">
+          <li><a href="#capabilities">批量子域名解析</a></li>
+          <li><a href="#capabilities">智能解析调度</a></li>
+          <li><a href="#capabilities">子域名资产台账</a></li>
+          <li><a href="#architecture">平台架构说明</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用帮助</h3>
+        <ul class="footer-links">
+          <li><a href="#scenes">应用场景</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">预约接入</a></li>
+          <li><a href="#top">回到首页</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@91ziyu.com">hello@91ziyu.com</a></li>
+          <li><a href="tel:4000219100">400-021-9100</a></li>
+          <li><span style="color:#C5DFE5;font-size:.9rem;">上海市浦东新区科苑路 88 号</span></li>
+          <li><button class="copy-btn" id="copyBtn" type="button">复制本页链接</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 91子域网 版权所有 · 沪ICP备 2026000000 号</span>
+      <span>子域名管理 · 批量解析 · 站群监控 · DNS 解析服务</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast-box" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById("navToggle");
+  var mainNav = document.getElementById("mainnav");
+  navToggle.addEventListener("click", function () {
+    var open = mainNav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  mainNav.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      mainNav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  /* ---------- 提示条 ---------- */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 2400);
+  }
+
+  /* ---------- 能力卡片：标签筛选 + 关键词搜索 ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#capGrid .card"));
+  var tags = Array.prototype.slice.call(document.querySelectorAll(".tag"));
+  var searchInput = document.getElementById("searchInput");
+  var emptyHint = document.getElementById("emptyHint");
+  var activeFilter = "all";
+
+  function applyFilter() {
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var tagsOfCard = (card.getAttribute("data-tags") || "").split(" ");
+      var tagOk = (activeFilter === "all") || tagsOfCard.indexOf(activeFilter) !== -1;
+      var textOk = (q === "") || card.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = tagOk && textOk;
+      card.style.display = show ? "" : "none";
+      if (show) { visible++; }
+    });
+    emptyHint.hidden = visible > 0;
+  }
+
+  tags.forEach(function (tag) {
+    tag.addEventListener("click", function () {
+      tags.forEach(function (t) { t.classList.remove("is-active"); });
+      tag.classList.add("is-active");
+      activeFilter = tag.getAttribute("data-filter");
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener("input", applyFilter);
+
+  /* ---------- 点赞状态切换 ---------- */
+  document.querySelectorAll(".like-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var countEl = btn.querySelector(".count");
+      var n = parseInt(countEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle("liked");
+      countEl.textContent = liked ? n + 1 : n - 1;
+      btn.setAttribute("data-liked", liked ? "true" : "false");
+      if (liked) { showToast("已记录您的认可，感谢反馈"); }
+    });
+  });
+
+  /* ---------- 复制页面链接 ---------- */
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        showToast("本页链接已复制到剪贴板");
+      }).catch(function () {
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("本页链接已复制到剪贴板");
+    } catch (e) {
+      showToast("复制失败，请手动复制地址栏链接");
+    }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 表单提交反馈 ---------- */
+  var leadForm = document.getElementById("leadForm");
+  leadForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var name = document.getElementById("f-name").value.trim();
+    var email = document.getElementById("f-email").value.trim();
+    if (!name) {
+      showToast("请先填写您的称呼");
+      document.getElementById("f-name").focus();
+      return;
+    }
+    if (!email || email.indexOf("@") === -1) {
+      showToast("请填写有效的联系邮箱");
+      document.getElementById("f-email").focus();
+      return;
+    }
+    showToast("接入需求已提交，顾问将在 1 个工作日内联系您");
+    leadForm.reset();
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById("toTop");
+  function updateToTop() {
+    if (window.scrollY > 420) {
+      toTop.classList.add("show");
+    } else {
+      toTop.classList.remove("show");
+    }
+  }
+  window.addEventListener("scroll", updateToTop, { passive: true });
+  updateToTop();
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* ---------- 初始应用一次筛选 ---------- */
+  applyFilter();
+})();
+</script>
+
+</body>
+</html>
